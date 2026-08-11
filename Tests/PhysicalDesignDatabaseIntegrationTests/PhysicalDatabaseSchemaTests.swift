@@ -6,6 +6,7 @@ import PhysicalDesignCore
 import PhysicalDesignDatabaseSchema
 import StandardCellLibraryDesignDatabaseSchema
 import Testing
+@testable import PhysicalDesignDatabaseRuntimeAdapter
 
 @Suite("Physical DesignDatabase schema")
 struct PhysicalDatabaseSchemaTests {
@@ -67,6 +68,49 @@ struct PhysicalDatabaseSchemaTests {
                 snapshot: snapshot
             )
         }
+    }
+
+    @Test("transitive PDK compatibility follows database and content identity")
+    func transitivePDKCompatibilityUsesContentIdentity() throws {
+        let databaseID = try DesignDatabaseID(high: 51, low: 52)
+        let original = try PDKDatabaseFacetSourceBinding(
+            sourceRevision: DesignRevisionReference(
+                databaseID: databaseID,
+                revisionID: DesignRevisionID(high: 53, low: 54)
+            ),
+            sourceRootDigest: physicalDigest("21")
+        )
+        let laterRevision = try PDKDatabaseFacetSourceBinding(
+            sourceRevision: DesignRevisionReference(
+                databaseID: databaseID,
+                revisionID: DesignRevisionID(high: 55, low: 56)
+            ),
+            sourceRootDigest: physicalDigest("21")
+        )
+        let changedContent = try PDKDatabaseFacetSourceBinding(
+            sourceRevision: laterRevision.sourceRevision,
+            sourceRootDigest: physicalDigest("22")
+        )
+        let otherDatabase = try PDKDatabaseFacetSourceBinding(
+            sourceRevision: DesignRevisionReference(
+                databaseID: DesignDatabaseID(high: 57, low: 58),
+                revisionID: laterRevision.sourceRevision.revisionID
+            ),
+            sourceRootDigest: original.sourceRootDigest
+        )
+
+        #expect(PhysicalTransitivePDKCompatibility.matches(
+            physical: laterRevision,
+            library: original
+        ))
+        #expect(!PhysicalTransitivePDKCompatibility.matches(
+            physical: changedContent,
+            library: original
+        ))
+        #expect(!PhysicalTransitivePDKCompatibility.matches(
+            physical: otherDatabase,
+            library: original
+        ))
     }
 }
 

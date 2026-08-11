@@ -90,12 +90,15 @@ public struct PhysicalDesignDatabaseRuntimeAdapter:
         } catch {
             throw .invalidPayload(reason: "The exact PDK or standard-cell source could not be read: \(error)")
         }
-        guard library.sourcePDK == state.sourcePDK else {
+        guard PhysicalTransitivePDKCompatibility.matches(
+            physical: state.sourcePDK,
+            library: library.sourcePDK
+        ) else {
             throw .validationFailed(
                 diagnostics: [DesignDiagnostic(
                     code: .trusted("PHYSICAL_TRANSITIVE_PDK_MISMATCH"),
                     severity: .error,
-                    summary: "The physical PDK binding differs from the standard-cell PDK binding."
+                    summary: "The physical PDK content differs from the standard-cell PDK content."
                 )],
                 diagnosticsDigest: segment.payloadDigest
             )
