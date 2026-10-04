@@ -1,0 +1,65 @@
+# PhysicalDesignDatabaseSchema
+
+## Purpose and Scope
+
+Parent: [PhysicalDesignDatabaseIntegration](../../DESIGN.md). This module owns
+canonical physical values, their deterministic encoding and immutable facet-page
+projection. It does not execute physical design or load artifacts.
+
+## Responsibilities and Boundaries
+
+Canonicalization changes ordering only. Every native snapshot value, including
+`processManifest` and `processAssets`, is retained. These are immutable
+ArtifactReference values, not URLs or availability records. Native snapshot
+validation remains the authority for complete manifest/asset pairing and geometry.
+Placement, routing and repair proof arrays remain external execution evidence;
+canonicalization retains them until explicit schema validation rejects them.
+
+## Related Designs
+
+| Design | Relationship | Contract Used | Cautions |
+|---|---|---|---|
+| [Package](../../DESIGN.md) | parent | Host integration boundary | Runtime storage is separate |
+| [PhysicalDesignCore](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/DESIGN.md) | depends on | Snapshot constructor and validation | Preserve all constructor fields |
+
+## Architecture
+
+```text
+public state init -> order collections -> validate source bindings / snapshot
+public codec encode/decode -> validate -> deterministic JSON
+canonical document -> validated bytes -> content digest / ordered immutable pages
+```
+
+## Contracts and Invariants
+
+- Valid source references survive public initialization, codec round-trip and page
+  projection exactly, including asset keys and complete ArtifactReference values.
+- Partial manifest/asset pairing and empty asset keys are rejected as invalid
+  snapshots. Ordering cannot erase an invalid source before validation.
+- Placement/routing/repair proofs are rejected with
+  `executionEvidenceMustRemainExternal`; they are never silently stripped.
+- References affect canonical bytes and facet root identity. Sorting does not
+  substitute execution inputs, infer source roles or qualify source geometry.
+- Synthesized decoding is followed by schema validation; noncanonical order or
+  encoding remains explicitly rejected.
+
+## State, Ownership, and Lifecycle
+
+State and snapshots are Sendable values. Construction owns an invocation-local
+ordered copy. Codec and page projection retain immutable payload bytes; no shared
+mutable owner, artifact read or asynchronous resource is introduced.
+
+## Failure, Concurrency, and Constraints
+
+Existing typed schema errors carry unsupported versions, source binding failures,
+invalid snapshots and external-proof rejection. Failure produces no state or page
+projection. Existing page sizing and runtime read budgets remain authoritative.
+
+## Verification and Change Impact
+
+[PhysicalDatabaseSchemaTests](../../Tests/PhysicalDesignDatabaseIntegrationTests/PhysicalDatabaseSchemaTests.swift)
+exercises public initialization, exact source preservation through codec and pages,
+invalid source admission and all three external proof categories. Existing schema
+round-trip and transitive PDK compatibility tests remain affected verification.
+The RuntimeAdapter decodes these bytes before exact dependency validation and
+materializes only authenticated bytes; no runtime mutation policy is changed.

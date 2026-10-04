@@ -1,0 +1,46 @@
+# PhysicalDesignDatabaseIntegration
+
+## Purpose and Scope
+
+This host-only package binds canonical physical design values to DesignDatabase.
+Parent: [LSI](../DESIGN.md). The changed schema contract is owned by
+[PhysicalDesignDatabaseSchema](Sources/PhysicalDesignDatabaseSchema/DESIGN.md).
+The existing RuntimeAdapter target composes that schema with the database runtime.
+
+## Responsibilities and Boundaries
+
+The schema owns deterministic nonexecution state, source identities, canonical
+encoding and immutable facet pages. RuntimeAdapter validates exact dependencies
+and materializes authenticated canonical bytes through database public APIs.
+Execution, artifact availability, geometry source loading and verification verdicts
+remain outside canonical state.
+
+## Related Designs
+
+| Design | Relationship | Contract Used | Cautions |
+|---|---|---|---|
+| [Schema](Sources/PhysicalDesignDatabaseSchema/DESIGN.md) | child | Canonical state and payload | Source reference values are retained |
+| [DesignDatabase](../DesignDatabase/DESIGN.md) | depends on | Exact revisions and mutation adapters | No private database API |
+| [PhysicalDesignCore](../PhysicalDesignEngine/Sources/PhysicalDesignCore/DESIGN.md) | depends on | Snapshot values and validation | Exact pinned API; no execution claim |
+
+## Architecture
+
+```text
+PhysicalDesignSnapshot -> PhysicalDatabaseState -> canonical codec -> facet pages
+                                                           -> immutable plan
+RuntimeAdapter -> exact dependency admission -> authenticated page materialization
+```
+
+## Contracts and Invariants
+
+The package consumes the schema's validated canonical bytes without changing their
+meaning. Source artifact references contribute to content identity; availability
+and runtime execution evidence do not. Validation failure publishes no canonical
+state. See the schema owner for the lossless ordering contract.
+
+## Verification and Change Impact
+
+Public schema tests verify state construction, encoding and page projection.
+Runtime read/materialization uses the same canonical codec. A changed canonical
+field requires rechecking that payload identity and runtime validation remain exact;
+this correction does not change database storage APIs or execution policy.

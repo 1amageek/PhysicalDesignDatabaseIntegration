@@ -1,4 +1,5 @@
 import CircuiteFoundation
+import Foundation
 import DesignDatabaseCore
 import LogicDesignDatabaseSchema
 import PDKDesignDatabaseSchema
@@ -17,6 +18,60 @@ struct PhysicalDatabaseSchemaTests {
 
         #expect(try PhysicalDatabaseCanonicalCodec.decode(data) == fixture)
         #expect(fixture.snapshot.rows.map(\.id) == ["row-a", "row-z"])
+    }
+
+    @Test("exact process references survive public canonical state, codec and page projection")
+    func exactProcessReferences() throws {
+        let fixture = try makeFixture()
+        var snapshot = fixture.snapshot
+        snapshot.processManifest = try processReference("31", format: .json)
+        snapshot.processAssets = ["technology": try processReference("32", format: .lef), "cells": try processReference("33", format: .lef)]
+        let state = try replacingSnapshot(snapshot, in: fixture)
+        #expect(state.snapshot.processManifest == snapshot.processManifest)
+        #expect(state.snapshot.processAssets == snapshot.processAssets)
+        let bytes = try PhysicalDatabaseCanonicalCodec.encode(state)
+        let decoded = try PhysicalDatabaseCanonicalCodec.decode(bytes)
+        #expect(decoded.snapshot.processManifest == snapshot.processManifest)
+        #expect(decoded.snapshot.processAssets == snapshot.processAssets)
+        let document = try PhysicalDatabaseCanonicalDocument(state: state, pageByteCount: 64)
+        let projected = Data(document.pages.flatMap { Array($0.payload) })
+        #expect(projected == bytes)
+        #expect(try PhysicalDatabaseCanonicalCodec.decode(projected) == state)
+        #expect(try PhysicalDatabaseCanonicalDocument(state: fixture).facetRootDigest != document.facetRootDigest)
+    }
+
+    @Test("canonical ordering cannot erase an invalid process source", arguments: ["manifest-only", "assets-only", "empty-key"])
+    func invalidProcessReferences(_ scenario: String) throws {
+        let fixture = try makeFixture()
+        var snapshot = fixture.snapshot
+        if scenario != "assets-only" { snapshot.processManifest = try processReference("31", format: .json) }
+        if scenario != "manifest-only" { snapshot.processAssets = [scenario == "empty-key" ? "" : "technology": try processReference("32", format: .lef)] }
+        #expect(throws: PhysicalDatabaseSchemaError.invalidSnapshot(snapshot.validationDiagnostics())) {
+            try replacingSnapshot(snapshot, in: fixture)
+        }
+        var object = try #require(JSONSerialization.jsonObject(with: PhysicalDatabaseCanonicalCodec.encode(fixture)) as? [String: Any])
+        object["snapshot"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(snapshot))
+        let invalidBytes = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
+        #expect(throws: PhysicalDatabaseSchemaError.invalidSnapshot(snapshot.validationDiagnostics())) {
+            try PhysicalDatabaseCanonicalCodec.decode(invalidBytes, requireCanonicalEncoding: false)
+        }
+    }
+
+    @Test("execution proof categories are explicitly rejected without stripping", arguments: ["placement", "routing", "repair"])
+    func allProofsRemainExternal(_ kind: String) throws {
+        let fixture = try makeFixture()
+        var snapshot = fixture.snapshot
+        var implementation = PhysicalDesignImplementationState()
+        switch kind {
+        case "placement": implementation.placementProof = .init(cellCount: 0, legalCellCount: 0, overlapCount: 0, outsideCoreCount: 0,
+            blockageConflictCount: 0, blockedCellCount: 0, utilization: 0, wirelengthObjectiveDBU: 0, congestionObjective: 0)
+        case "routing": implementation.routingEvidence = .init(mode: "proof", routedNetCount: 0)
+        default: implementation.repairProofs = [.init(stage: "repair", strategy: "proof", targetIDs: [], violationsBefore: 0, violationsAfter: 0, verified: true)]
+        }
+        snapshot.implementationState = implementation
+        #expect(throws: PhysicalDatabaseSchemaError.executionEvidenceMustRemainExternal) {
+            try replacingSnapshot(snapshot, in: fixture)
+        }
     }
 
     @Test("placement and routing proofs remain external evidence")
@@ -177,4 +232,14 @@ private func physicalDigest(_ byte: String) throws -> ContentDigest {
         algorithm: .sha256,
         hexadecimalValue: String(repeating: byte, count: 32)
     )
+}
+
+private func replacingSnapshot(_ snapshot: PhysicalDesignSnapshot, in state: PhysicalDatabaseState) throws -> PhysicalDatabaseState {
+    try PhysicalDatabaseState(sourceLogic: state.sourceLogic, sourcePDK: state.sourcePDK, sourceLibrary: state.sourceLibrary,
+        sourceArtifact: state.sourceArtifact, snapshot: snapshot, metadata: state.metadata)
+}
+
+private func processReference(_ byte: String, format: ArtifactFormat) throws -> ArtifactReference {
+    try ArtifactReference(id: ArtifactID(digest: physicalDigest(byte), byteCount: 100),
+        descriptor: ArtifactDescriptor(role: .input, kind: .technology, format: format))
 }

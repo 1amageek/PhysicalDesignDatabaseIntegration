@@ -137,7 +137,9 @@ public struct PhysicalDatabaseState: Sendable, Hashable, Codable {
             hotspots: source.hotspots.sorted { $0.id < $1.id },
             antennaRepairs: source.antennaRepairs.sorted { $0.id < $1.id },
             metadata: source.metadata,
-            implementationState: implementation
+            implementationState: implementation,
+            processManifest: source.processManifest,
+            processAssets: source.processAssets
         )
     }
 
