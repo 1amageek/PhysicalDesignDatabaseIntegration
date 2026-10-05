@@ -107,6 +107,8 @@ public struct PhysicalDatabaseState: Sendable, Hashable, Codable {
                     id: $0.id,
                     pinIDs: $0.pinIDs.sorted(),
                     isClock: $0.isClock,
+                    routingClass: $0.routingClass,
+                    defUse: $0.defUse,
                     antennaRatio: $0.antennaRatio,
                     maximumAntennaRatio: $0.maximumAntennaRatio
                 )
@@ -129,7 +131,8 @@ public struct PhysicalDatabaseState: Sendable, Hashable, Codable {
                 PhysicalDesignSnapshot.Route(
                     id: $0.id,
                     netID: $0.netID,
-                    segments: $0.segments.sorted { $0.id < $1.id }
+                    segments: $0.segments.sorted { $0.id < $1.id },
+                    defStatus: $0.defStatus, defShape: $0.defShape
                 )
             }.sorted { $0.id < $1.id },
             vias: source.vias.sorted { $0.id < $1.id },

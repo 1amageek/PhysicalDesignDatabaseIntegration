@@ -72,3 +72,11 @@ affect encoded payload and immutable facet identity. Source-bound missing geomet
 is rejected by native snapshot admission before canonical state publication; old
 point-only top pins cannot become a valid source-bound physical revision. Runtime
 dependency admission follows the [RuntimeAdapter](../PhysicalDesignDatabaseRuntimeAdapter/DESIGN.md).
+
+Exact retained route meaning follows
+[RoutingGeometry](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/RoutingGeometry/DESIGN.md).
+Canonical ordering preserves `Net.routingClass/defUse`, `Route.defStatus/defShape`
+and each segment's signed ordered `endpointExtensions`. Construction, codec and
+page projection retain absent qualification until an operation requires and
+rejects it; canonicalization never supplies regular/ROUTED/half-width defaults.
+Geometry and route-container changes contribute to immutable facet identity.

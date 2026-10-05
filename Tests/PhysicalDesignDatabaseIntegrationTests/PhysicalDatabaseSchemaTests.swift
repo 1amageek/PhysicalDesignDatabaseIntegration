@@ -11,6 +11,36 @@ import Testing
 
 @Suite("Physical DesignDatabase schema")
 struct PhysicalDatabaseSchemaTests {
+    @Test("route container and ordered signed extensions survive exact canonical pages")
+    func exactRouteGeometry() throws {
+        let fixture = try makeFixture()
+        var snapshot = fixture.snapshot
+        snapshot.nets = [.init(id: "signal", pinIDs: [], routingClass: .special, defUse: nil),
+                         .init(id: "ground", pinIDs: [], routingClass: .special, defUse: .ground)]
+        snapshot.routes = snapshot.nets.map { net in
+            .init(id: "route-" + net.id, netID: net.id, segments: [.init(id: "wire-" + net.id, layer: 2,
+                x1: 80, y1: 50, x2: 20, y2: 50, widthDBU: 10,
+                endpointExtensions: .init(beginDBU: -5, endDBU: 2))], defStatus: .fixed, defShape: .stripe)
+        }
+        let state = try replacingSnapshot(snapshot, in: fixture)
+        let bytes = try PhysicalDatabaseCanonicalCodec.encode(state)
+        let document = try PhysicalDatabaseCanonicalDocument(state: state, pageByteCount: 64)
+        let projected = Data(document.pages.flatMap { Array($0.payload) })
+        let decoded = try PhysicalDatabaseCanonicalCodec.decode(projected)
+        #expect(projected == bytes && decoded == state)
+        #expect(decoded.snapshot.nets.first { $0.id == "signal" }?.defUse == nil)
+        #expect(decoded.snapshot.routes[0].segments[0].x1 == 80 && decoded.snapshot.routes[0].segments[0].x2 == 20)
+        snapshot.routes[0].segments[0].endpointExtensions = .init(beginDBU: 0, endDBU: 2)
+        #expect(try PhysicalDatabaseCanonicalDocument(state: replacingSnapshot(snapshot, in: fixture)).facetRootDigest != document.facetRootDigest)
+        snapshot.nets[0].routingClass = nil; snapshot.routes[0].defStatus = nil; snapshot.routes[0].segments[0].endpointExtensions = nil
+        let unqualified = try replacingSnapshot(snapshot, in: fixture)
+        let retained = try PhysicalDatabaseCanonicalCodec.decode(PhysicalDatabaseCanonicalCodec.encode(unqualified))
+        #expect(retained == unqualified)
+        #expect(retained.snapshot.nets.first { $0.id == "signal" }?.routingClass == nil)
+        #expect(retained.snapshot.routes.first { $0.netID == "signal" }?.defStatus == nil)
+        #expect(retained.snapshot.routes.first { $0.netID == "signal" }?.segments.first?.endpointExtensions == nil)
+    }
+
     @Test("exact top ports survive canonical pages and define content identity")
     func exactTopPorts() throws {
         let fixture = try makeFixture()
