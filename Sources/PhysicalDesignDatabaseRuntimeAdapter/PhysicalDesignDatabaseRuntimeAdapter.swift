@@ -215,6 +215,7 @@ public struct PhysicalDesignDatabaseRuntimeAdapter:
     ) throws(DesignDatabaseRuntimeMutationAdapterError) {
         let layerNumbers = Set(pdk.layers.map(\.number))
         var usedLayers = Set<Int>()
+        usedLayers.formUnion(state.snapshot.pins.compactMap { $0.topPort?.layer })
         usedLayers.formUnion(state.snapshot.routes.flatMap { $0.segments.map(\.layer) })
         usedLayers.formUnion(state.snapshot.vias.flatMap { [$0.lowerLayer, $0.upperLayer] })
         usedLayers.formUnion(state.snapshot.fills.map(\.layer))

@@ -11,6 +11,43 @@ import Testing
 
 @Suite("Physical DesignDatabase schema")
 struct PhysicalDatabaseSchemaTests {
+    @Test("exact top ports survive canonical pages and define content identity")
+    func exactTopPorts() throws {
+        let fixture = try makeFixture()
+        var snapshot = fixture.snapshot
+        snapshot.processManifest = try processReference("31", format: .json)
+        snapshot.processAssets = ["technology": try processReference("32", format: .lef)]
+        for (index, name) in ["in", "out", "vdd", "vss"].enumerated() {
+            let x = Int64(20 + index * 15)
+            snapshot.pins.append(.init(id: name, name: name, x: x, y: 50, netID: name,
+                direction: name == "in" ? "input" : name == "out" ? "output" : "inout", accessLayer: 2,
+                topPort: .init(rectangle: .init(x: -2, y: -3, width: 5, height: 7), layer: 2,
+                    placementX: x, placementY: 50, orientation: .fn, placementStatus: .fixed,
+                    use: name == "vdd" ? .power : name == "vss" ? .ground : .signal)))
+            snapshot.nets.append(.init(id: name, pinIDs: [name]))
+        }
+        let state = try replacingSnapshot(snapshot, in: fixture)
+        let bytes = try PhysicalDatabaseCanonicalCodec.encode(state)
+        let document = try PhysicalDatabaseCanonicalDocument(state: state, pageByteCount: 64)
+        let projected = Data(document.pages.flatMap { Array($0.payload) })
+        #expect(projected == bytes)
+        #expect(try PhysicalDatabaseCanonicalCodec.decode(projected).snapshot.pins == state.snapshot.pins)
+        let port = try #require(snapshot.pins[0].topPort)
+        snapshot.pins[0].topPort = .init(rectangle: .init(x: -2, y: -3, width: 6, height: 7), layer: port.layer,
+            placementX: port.placementX, placementY: port.placementY, orientation: port.orientation,
+            placementStatus: port.placementStatus, use: port.use)
+        #expect(try PhysicalDatabaseCanonicalDocument(state: replacingSnapshot(snapshot, in: fixture)).facetRootDigest != document.facetRootDigest)
+        var object = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        var payload = try #require(object["snapshot"] as? [String: Any])
+        var pins = try #require(payload["pins"] as? [[String: Any]])
+        pins[0].removeValue(forKey: "topPort")
+        payload["pins"] = pins; object["snapshot"] = payload
+        let missing = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
+        #expect(throws: PhysicalDatabaseSchemaError.self) {
+            try PhysicalDatabaseCanonicalCodec.decode(missing, requireCanonicalEncoding: false)
+        }
+    }
+
     @Test("physical implementation state round-trips canonically")
     func canonicalRoundTrip() throws {
         let fixture = try makeFixture()

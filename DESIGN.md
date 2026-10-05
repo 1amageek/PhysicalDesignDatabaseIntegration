@@ -5,7 +5,8 @@
 This host-only package binds canonical physical design values to DesignDatabase.
 Parent: [LSI](../DESIGN.md). The changed schema contract is owned by
 [PhysicalDesignDatabaseSchema](Sources/PhysicalDesignDatabaseSchema/DESIGN.md).
-The existing RuntimeAdapter target composes that schema with the database runtime.
+The [RuntimeAdapter](Sources/PhysicalDesignDatabaseRuntimeAdapter/DESIGN.md)
+composes that schema with the database runtime.
 
 ## Responsibilities and Boundaries
 
@@ -20,6 +21,7 @@ remain outside canonical state.
 | Design | Relationship | Contract Used | Cautions |
 |---|---|---|---|
 | [Schema](Sources/PhysicalDesignDatabaseSchema/DESIGN.md) | child | Canonical state and payload | Source reference values are retained |
+| [RuntimeAdapter](Sources/PhysicalDesignDatabaseRuntimeAdapter/DESIGN.md) | child | Exact dependency admission | Fixed public database APIs |
 | [DesignDatabase](../DesignDatabase/DESIGN.md) | depends on | Exact revisions and mutation adapters | No private database API |
 | [PhysicalDesignCore](../PhysicalDesignEngine/Sources/PhysicalDesignCore/DESIGN.md) | depends on | Snapshot values and validation | Exact pinned API; no execution claim |
 
@@ -44,3 +46,7 @@ Public schema tests verify state construction, encoding and page projection.
 Runtime read/materialization uses the same canonical codec. A changed canonical
 field requires rechecking that payload identity and runtime validation remain exact;
 this correction does not change database storage APIs or execution policy.
+
+Top-level native port meaning is owned by
+[PhysicalDesignCore TopPorts](../PhysicalDesignEngine/Sources/PhysicalDesignCore/TopPorts/DESIGN.md);
+the schema and runtime preserve those exact values and reject invalid payloads.

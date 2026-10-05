@@ -63,3 +63,12 @@ invalid source admission and all three external proof categories. Existing schem
 round-trip and transitive PDK compatibility tests remain affected verification.
 The RuntimeAdapter decodes these bytes before exact dependency validation and
 materializes only authenticated bytes; no runtime mutation policy is changed.
+
+Exact native top-level port geometry follows
+[TopPorts](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/TopPorts/DESIGN.md).
+Canonical ordering preserves the entire immutable port value, including local
+rectangle, mapped layer, placement origin/orientation/status and use. These values
+affect encoded payload and immutable facet identity. Source-bound missing geometry
+is rejected by native snapshot admission before canonical state publication; old
+point-only top pins cannot become a valid source-bound physical revision. Runtime
+dependency admission follows the [RuntimeAdapter](../PhysicalDesignDatabaseRuntimeAdapter/DESIGN.md).
