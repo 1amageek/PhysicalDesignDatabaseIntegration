@@ -50,3 +50,16 @@ this correction does not change database storage APIs or execution policy.
 Top-level native port meaning is owned by
 [PhysicalDesignCore TopPorts](../PhysicalDesignEngine/Sources/PhysicalDesignCore/TopPorts/DESIGN.md);
 the schema and runtime preserve those exact values and reject invalid payloads.
+
+## Exact PDK Identity Dependency Adoption
+
+[Package.swift](Package.swift) owns the exact revisions consumed by this package.
+This adoption consumes the updated PDKCore product directly or transitively.
+[Checked PDK identity values](../PDKKit/Sources/PDKCore/Identity/DESIGN.md)
+and their immutable schema-2 representation remain owned by the lower contract.
+Manifest discovery/exact loading remains owned by
+[PDKDiscovery](../PDKKit/Sources/PDKDiscovery/ManifestLoading/DESIGN.md).
+Transitive revisions must agree with the composing Xcircuite graph without overrides.
+This dependency change preserves this package's domain implementation; lower
+behavioral evidence and host identity/provenance tests establish the consumed
+contract, not process qualification or unexecuted domain test coverage.
