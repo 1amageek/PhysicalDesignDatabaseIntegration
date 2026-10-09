@@ -16,12 +16,12 @@ let package = Package(
         .library(name: "PhysicalDesignDatabaseRuntimeAdapter", targets: ["PhysicalDesignDatabaseRuntimeAdapter"]),
     ],
     dependencies: [
-        releasedDependency(named: "CircuiteFoundation", exactVersion: "26.812.0"),
+        .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "ae88104c556f5802819713ed741f5b2fffffc2d9"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "11df4ff7d905d642b5935defb3bc1fbcfefda038"),
-        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "abbac36c5fef6c87142b5a038d1f2dbbcc989fa1"),
-        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "7a6a6dc364f9d93fd040762693a550211d6301ff"),
-        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "c641f8764e0185722e52561c3c0b1772b22f2c62"),
-        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "dcdd1d5224ace1470b1d1bdfd25594280d6a13a6"),
+        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "295342a732e8e2cd4e898257b1420cf6c6b8278d"),
+        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "20077f5a8a11b026289e0e4b4588e7afcd883fa6"),
+        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "71a6d5666a69281bcb3e18eb8752556457697b83"),
+        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "c785ece4e6833ce563b616e3dda5b59f12ba8c9c"),
         .package(url: "https://github.com/1amageek/database-kit.git", exact: "26.0809.4"),
         .package(url: "https://github.com/1amageek/database-types.git", exact: "26.0730.0"),
         .package(
