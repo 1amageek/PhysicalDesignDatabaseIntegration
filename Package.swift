@@ -18,10 +18,10 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "ae88104c556f5802819713ed741f5b2fffffc2d9"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "11df4ff7d905d642b5935defb3bc1fbcfefda038"),
-        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "5e57612160737201843840dd77a68ea2d4e074da"),
+        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "0b5991a3f43cdc90c2fa1b30b40ff72ada9e710c"),
         .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "20077f5a8a11b026289e0e4b4588e7afcd883fa6"),
-        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "8c18bd01519134fcd8a69853746c6719fa7580c9"),
-        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "f0a6dea0e1009e61c6f9c5720fe93bf097ec18ae"),
+        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "03634ab9d8e1d5d1316ba976734ee815d812f60f"),
+        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "b92f1013a41d424d30d749228d928eb2d3954e54"),
         .package(url: "https://github.com/1amageek/database-kit.git", exact: "26.0809.4"),
         .package(url: "https://github.com/1amageek/database-types.git", exact: "26.0730.0"),
         .package(
