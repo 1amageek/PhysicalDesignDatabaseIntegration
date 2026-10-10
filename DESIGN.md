@@ -42,6 +42,8 @@ state. See the schema owner for the lossless ordering contract.
 
 ## Verification and Change Impact
 
+The package manifest consumes the [CoreSpice host deployment contract](../CoreSpice/DESIGN.md#responsibilities-and-boundaries) through its exact dependency closure. Changes to that contract require resolution and affected host-product verification.
+
 Public schema tests verify state construction, encoding and page projection.
 Runtime read/materialization uses the same canonical codec. A changed canonical
 field requires rechecking that payload identity and runtime validation remain exact;

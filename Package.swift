@@ -10,7 +10,7 @@ func releasedDependency(named name: String, exactVersion: Version) -> Package.De
 
 let package = Package(
     name: "PhysicalDesignDatabaseIntegration",
-    platforms: [.macOS(.v26)],
+    platforms: [.macOS("27.0")],
     products: [
         .library(name: "PhysicalDesignDatabaseSchema", targets: ["PhysicalDesignDatabaseSchema"]),
         .library(name: "PhysicalDesignDatabaseRuntimeAdapter", targets: ["PhysicalDesignDatabaseRuntimeAdapter"]),
@@ -18,10 +18,10 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "ae88104c556f5802819713ed741f5b2fffffc2d9"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "11df4ff7d905d642b5935defb3bc1fbcfefda038"),
-        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "5af2c8932f2ab0c399f98e8725d68d8e0e06fb76"),
+        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "f3e293a3e688f49366d208a385ea25b254569570"),
         .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "20077f5a8a11b026289e0e4b4588e7afcd883fa6"),
-        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "dda3066f033da2f77274d32a971668dcd35d637e"),
-        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "15553545df8a2373a0c4199861d620d807c6a988"),
+        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "01ec95d57d7d5ae782eef8f3b0dcee69b555cd4a"),
+        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "70a1f3473ee577e2f1479e7d4d33c1730f66c3c3"),
         .package(url: "https://github.com/1amageek/database-kit.git", exact: "26.0809.4"),
         .package(url: "https://github.com/1amageek/database-types.git", exact: "26.0730.0"),
         .package(
