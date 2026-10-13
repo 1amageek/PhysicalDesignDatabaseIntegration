@@ -69,3 +69,17 @@ contract, not process qualification or unexecuted domain test coverage.
 ## Actual-Cell Host Contract Adoption
 
 The exact dependency closure consumes validated host serialization and checked actual-cell Runtime contracts. Legacy domain state remains under its existing owner; no stored structure or execution status becomes functional proof. The package manifest owns revision identity. Resolution and composing host integration verify dependency adoption; semantic evidence remains owned by the changed lower components.
+
+## Final Dependency Floor Compatibility
+
+[Package.swift](Package.swift) owns the final exact lower dependency selectors.
+The Native DEF grammar correction is outside this package's JSON codec/state
+validation path; the Native snapshot model source remains unchanged. The existing
+public SQLite `exactDependenciesPublicationAndBoundedReadLifecycle` method composes
+four lower contributions and verifies exact roots/layers/masters, inherited PDK
+content compatibility, invalidation, bounded live reads, current claims and retained
+exact reopening. It preserves snapshot schema 2, unknown and legacy ratios,
+optional status and exact rule IDs; request schema 7 remains external caller
+authority. Existing schema/reader evidence remains valid. This adoption changes no
+model, codec, parser, measurement law or qualification authority; NativeDRC and
+manufacturing qualification remain outside this database evidence.
