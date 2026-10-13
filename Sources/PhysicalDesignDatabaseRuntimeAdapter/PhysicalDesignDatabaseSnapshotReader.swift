@@ -12,21 +12,20 @@ public struct PhysicalDesignDatabaseSnapshotReader: Sendable {
         budget: PhysicalDatabaseReadBudget
     ) async throws -> PhysicalSnapshotState {
         let facetID = try PhysicalDatabaseFacet.implementation.designFacetID
-        guard let root = snapshot.facetRoots.first(where: { $0.facetID == facetID })?.digest else {
-            return PhysicalSnapshotState(physical: nil, invalidation: nil)
-        }
         guard let runtimeSnapshot = snapshot as? DesignDatabaseRuntimeSnapshot else {
             throw PhysicalDatabaseReadError.unsupportedSnapshotImplementation
         }
-        let state = try await runtimeSnapshot.withRuntimeReads(
+        let state: PhysicalDatabaseState? = try await runtimeSnapshot.withRuntimeReads(
             maximumReadCount: try budget.runtimeReadCount
         ) { reads in
-            try await PhysicalDatabaseRuntimeStateReader().read(
+            guard let root = snapshot.facetRoots.first(where: { $0.facetID == facetID })?.digest else { return nil }
+            return try await PhysicalDatabaseRuntimeStateReader().read(
                 expectedRoot: root,
                 from: reads,
                 budget: budget
             )
         }
+        guard let state else { return PhysicalSnapshotState(physical: nil, invalidation: nil) }
         return PhysicalSnapshotState(
             physical: state,
             invalidation: try invalidation(for: state, in: snapshot)

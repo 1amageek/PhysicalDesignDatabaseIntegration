@@ -80,3 +80,11 @@ and each segment's signed ordered `endpointExtensions`. Construction, codec and
 page projection retain absent qualification until an operation requires and
 rejects it; canonicalization never supplies regular/ROUTED/half-width defaults.
 Geometry and route-container changes contribute to immutable facet identity.
+
+The current [RepairMeasurement contract](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/RepairMeasurement/DESIGN.md)
+owns request/run-manifest schema 7 and native snapshot schema 2. This state stores
+only the nested snapshot: its schema 2, optional net/repair ratios, ratio status and
+`satisfiedRuleIDs` survive canonical ordering, codec and pages exactly. Unknown
+ratios remain nil; legacy numeric records remain unverified. Request schema 7 is
+external caller authority, not a ratio threshold or another persisted database
+field. This adoption changes no persisted model, database schema v1 or native law.
