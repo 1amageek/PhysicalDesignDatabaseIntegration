@@ -83,3 +83,11 @@ optional status and exact rule IDs; request schema 7 remains external caller
 authority. Existing schema/reader evidence remains valid. This adoption changes no
 model, codec, parser, measurement law or qualification authority; NativeDRC and
 manufacturing qualification remain outside this database evidence.
+
+The exact Physical adoption consumes DRCEngine's preserved external execution
+failure and pending cleanup ownership through the
+[Physical Native compatibility contract](../PhysicalDesignEngine/DESIGN.md).
+This package's JSON codec, schema and runtime source remain unchanged; the existing
+public SQLite consumer method verifies exact publication and bounded reads against
+the adopted graph. External process ownership and Native measurement evidence
+remain owned by their lower components.
