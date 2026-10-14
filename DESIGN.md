@@ -91,3 +91,10 @@ This package's JSON codec, schema and runtime source remain unchanged; the exist
 public SQLite consumer method verifies exact publication and bounded reads against
 the adopted graph. External process ownership and Native measurement evidence
 remain owned by their lower components.
+
+The retired LogicEngine surface cleanup is adopted through exact Physical and
+Logic database revisions that agree on the current Core/Runtime dependency.
+The same public SQLite method verifies four contributed domains, schema-2
+projection, optional metrics/status/rule IDs and bounded payload ownership.
+Checked actual-cell functional proof remains owned by the lower Logic loader;
+this unchanged physical projection and codec do not introduce proof authority.
