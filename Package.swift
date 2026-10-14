@@ -18,12 +18,12 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", revision: "c952ac5ebe3c21bf0cbd6d6ac239130efd732b3a"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "711d92a028689b983d082ca5030608e6caa81650"),
-        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "7adfbd7ca58a05c784406e0e418b037871b64ff1"),
-        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "852e4fdaa8fa7ecef055093831df657099247323"),
-        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "449e56b3d9ec77f14930417e7a54a343b641226f"),
-        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "94149ccc28c8139be75722baa79d174eaf9b335c"),
+        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "93d3c6385c39db1501893748c345420266318194"),
+        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "ba00c639fde362a009b13e75ec7783f151388801"),
+        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "b33fe251b490938dc10d5052e524307e1ec11aeb"),
+        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "e0033a865a8ccb84d8b9d298dd0d735c5886bcf3"),
         .package(url: "https://github.com/1amageek/LogicDesign.git", revision: "1a19e56b48860e291e6f9ac5d0abbbfd9ee40562"),
-        .package(url: "https://github.com/1amageek/PDKKit.git", revision: "4fd81da66ed2462edb8101e544709a04e9bcda7d"),
+        .package(url: "https://github.com/1amageek/PDKKit.git", revision: "a5e79fb28774ca489078d3855af5dbb7dc3f3aef"),
         .package(url: "https://github.com/1amageek/database-kit.git", exact: "26.0809.4"),
         .package(url: "https://github.com/1amageek/database-types.git", exact: "26.0730.0"),
         .package(
