@@ -18,7 +18,7 @@ revision lifetime, publication CAS and retention belong to DesignDatabase.
 |---|---|---|---|
 | [Package](../../DESIGN.md) | parent | Host composition | No portable dependency inversion |
 | [Schema](../PhysicalDesignDatabaseSchema/DESIGN.md) | depends on | Validated canonical codec and pages | No fabricated geometry |
-| [DesignDatabase](../../../DesignDatabase/DESIGN.md) | depends on | Mutation validation, reads and restoration | Fixed public APIs only |
+| [DesignDatabase](../../../../Foundation/DesignDatabase/DESIGN.md) | depends on | Mutation validation, reads and restoration | Fixed public APIs only |
 
 ## Architecture
 

@@ -3,7 +3,7 @@
 ## Purpose and Scope
 
 This host-only package binds canonical physical design values to DesignDatabase.
-Parent: [LSI](../DESIGN.md). The changed schema contract is owned by
+Parent: [LSI](../../DESIGN.md). The changed schema contract is owned by
 [PhysicalDesignDatabaseSchema](Sources/PhysicalDesignDatabaseSchema/DESIGN.md).
 The [RuntimeAdapter](Sources/PhysicalDesignDatabaseRuntimeAdapter/DESIGN.md)
 composes that schema with the database runtime.
@@ -22,8 +22,8 @@ remain outside canonical state.
 |---|---|---|---|
 | [Schema](Sources/PhysicalDesignDatabaseSchema/DESIGN.md) | child | Canonical state and payload | Source reference values are retained |
 | [RuntimeAdapter](Sources/PhysicalDesignDatabaseRuntimeAdapter/DESIGN.md) | child | Exact dependency admission | Fixed public database APIs |
-| [DesignDatabase](../DesignDatabase/DESIGN.md) | depends on | Exact revisions and mutation adapters | No private database API |
-| [PhysicalDesignCore](../PhysicalDesignEngine/Sources/PhysicalDesignCore/DESIGN.md) | depends on | Snapshot values and validation | Exact pinned API; no execution claim |
+| [DesignDatabase](../../Foundation/DesignDatabase/DESIGN.md) | depends on | Exact revisions and mutation adapters | No private database API |
+| [PhysicalDesignCore](../../Products/PhysicalDesignEngine/Sources/PhysicalDesignCore/DESIGN.md) | depends on | Snapshot values and validation | Exact pinned API; no execution claim |
 
 ## Architecture
 
@@ -42,7 +42,7 @@ state. See the schema owner for the lossless ordering contract.
 
 ## Verification and Change Impact
 
-The package manifest consumes the [CoreSpice host deployment contract](../CoreSpice/DESIGN.md#responsibilities-and-boundaries) through its exact dependency closure. Changes to that contract require resolution and affected host-product verification.
+The package manifest consumes the [CoreSpice host deployment contract](../../Products/CoreSpice/DESIGN.md#responsibilities-and-boundaries) through its exact dependency closure. Changes to that contract require resolution and affected host-product verification.
 
 Public schema tests verify state construction, encoding and page projection.
 Runtime read/materialization uses the same canonical codec. A changed canonical
@@ -50,17 +50,17 @@ field requires rechecking that payload identity and runtime validation remain ex
 this correction does not change database storage APIs or execution policy.
 
 Top-level native port meaning is owned by
-[PhysicalDesignCore TopPorts](../PhysicalDesignEngine/Sources/PhysicalDesignCore/TopPorts/DESIGN.md);
+[PhysicalDesignCore TopPorts](../../Products/PhysicalDesignEngine/Sources/PhysicalDesignCore/TopPorts/DESIGN.md);
 the schema and runtime preserve those exact values and reject invalid payloads.
 
 ## Exact PDK Identity Dependency Adoption
 
 [Package.swift](Package.swift) owns the exact revisions consumed by this package.
 This adoption consumes the updated PDKCore product directly or transitively.
-[Checked PDK identity values](../PDKKit/Sources/PDKCore/Identity/DESIGN.md)
+[Checked PDK identity values](../../Foundation/PDKKit/Sources/PDKCore/Identity/DESIGN.md)
 and their immutable schema-2 representation remain owned by the lower contract.
 Manifest discovery/exact loading remains owned by
-[PDKDiscovery](../PDKKit/Sources/PDKDiscovery/ManifestLoading/DESIGN.md).
+[PDKDiscovery](../../Foundation/PDKKit/Sources/PDKDiscovery/ManifestLoading/DESIGN.md).
 Transitive revisions must agree with the composing Xcircuite graph without overrides.
 This dependency change preserves this package's domain implementation; lower
 behavioral evidence and host identity/provenance tests establish the consumed
@@ -86,7 +86,7 @@ manufacturing qualification remain outside this database evidence.
 
 The exact Physical adoption consumes DRCEngine's preserved external execution
 failure and pending cleanup ownership through the
-[Physical Native compatibility contract](../PhysicalDesignEngine/DESIGN.md).
+[Physical Native compatibility contract](../../Products/PhysicalDesignEngine/DESIGN.md).
 This package's JSON codec, schema and runtime source remain unchanged; the existing
 public SQLite consumer method verifies exact publication and bounded reads against
 the adopted graph. External process ownership and Native measurement evidence

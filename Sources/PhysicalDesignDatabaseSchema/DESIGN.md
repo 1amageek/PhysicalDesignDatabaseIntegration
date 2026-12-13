@@ -20,7 +20,7 @@ canonicalization retains them until explicit schema validation rejects them.
 | Design | Relationship | Contract Used | Cautions |
 |---|---|---|---|
 | [Package](../../DESIGN.md) | parent | Host integration boundary | Runtime storage is separate |
-| [PhysicalDesignCore](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/DESIGN.md) | depends on | Snapshot constructor and validation | Preserve all constructor fields |
+| [PhysicalDesignCore](../../../../Products/PhysicalDesignEngine/Sources/PhysicalDesignCore/DESIGN.md) | depends on | Snapshot constructor and validation | Preserve all constructor fields |
 
 ## Architecture
 
@@ -65,7 +65,7 @@ The RuntimeAdapter decodes these bytes before exact dependency validation and
 materializes only authenticated bytes; no runtime mutation policy is changed.
 
 Exact native top-level port geometry follows
-[TopPorts](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/TopPorts/DESIGN.md).
+[TopPorts](../../../../Products/PhysicalDesignEngine/Sources/PhysicalDesignCore/TopPorts/DESIGN.md).
 Canonical ordering preserves the entire immutable port value, including local
 rectangle, mapped layer, placement origin/orientation/status and use. These values
 affect encoded payload and immutable facet identity. Source-bound missing geometry
@@ -74,14 +74,14 @@ point-only top pins cannot become a valid source-bound physical revision. Runtim
 dependency admission follows the [RuntimeAdapter](../PhysicalDesignDatabaseRuntimeAdapter/DESIGN.md).
 
 Exact retained route meaning follows
-[RoutingGeometry](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/RoutingGeometry/DESIGN.md).
+[RoutingGeometry](../../../../Products/PhysicalDesignEngine/Sources/PhysicalDesignCore/RoutingGeometry/DESIGN.md).
 Canonical ordering preserves `Net.routingClass/defUse`, `Route.defStatus/defShape`
 and each segment's signed ordered `endpointExtensions`. Construction, codec and
 page projection retain absent qualification until an operation requires and
 rejects it; canonicalization never supplies regular/ROUTED/half-width defaults.
 Geometry and route-container changes contribute to immutable facet identity.
 
-The current [RepairMeasurement contract](../../../PhysicalDesignEngine/Sources/PhysicalDesignCore/RepairMeasurement/DESIGN.md)
+The current [RepairMeasurement contract](../../../../Products/PhysicalDesignEngine/Sources/PhysicalDesignCore/RepairMeasurement/DESIGN.md)
 owns request/run-manifest schema 7 and native snapshot schema 2. This state stores
 only the nested snapshot: its schema 2, optional net/repair ratios, ratio status and
 `satisfiedRuleIDs` survive canonical ordering, codec and pages exactly. Unknown
