@@ -18,7 +18,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", exact: "26.1021.1"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "de202c729d1a1eb2d3aa6a3e2bbe1a12913eb058"),
-        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "5d25995972896b2f901d40d59351e715bce26748"),
+        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "71e56e878b0db51f4615daa3498e20491dffa11c"),
         .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "5d4d847d8885c7953997cc93933a0c42886ca78d"),
         .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "388b136582110ee17a581c1a6fe6a5e048d022e7"),
         .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "e4377985403478c3b304f019976055ca191c2086"),
