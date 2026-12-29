@@ -1,16 +1,18 @@
 # PhysicalDesignDatabaseIntegration
 
-Host-only persistence integration for floorplan, placement, CTS, route, power, and
-physical ECO state.
+Host-only DesignDatabase integration for floorplan, placement, CTS, routing, power,
+physical ECO, and exact logical/library/PDK lineage.
 
-| Product | Responsibility |
+## Responsibility
+
+| This package owns | This package does not own |
 |---|---|
-| `PhysicalDesignDatabaseSchema` | Canonical physical state and exact dependency bindings |
-| `PhysicalDesignDatabaseRuntimeAdapter` | Candidate planning, immutable registration, and bounded snapshot projection |
+| `PhysicalDesignDatabaseSchema`: canonical physical state, validation, and paging | Physical-design algorithms or external OpenROAD execution |
+| `PhysicalDesignDatabaseRuntimeAdapter`: exact-base import planning and bounded snapshots | Workspace/provider selection |
+| Exact logic, standard-cell, and semantic PDK compatibility checks | DRC/LVS/PEX/timing evidence or qualification |
+| Stale-binding rejection before candidate publication | Approval, promotion, or release policy |
 
-Physical analysis and signoff results remain evidence. The adapter preserves bindings to
-the exact logic, PDK, and standard-cell roots and rejects stale imports before candidate
-publication.
+Execution reports remain evidence and do not replace canonical physical state.
 
 ## Verification
 
