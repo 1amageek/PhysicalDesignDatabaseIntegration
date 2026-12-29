@@ -18,12 +18,12 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/1amageek/CircuiteFoundation.git", exact: "26.1021.1"),
         .package(url: "https://github.com/1amageek/DesignDatabase.git", revision: "de202c729d1a1eb2d3aa6a3e2bbe1a12913eb058"),
-        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "85e793b4658c78a58b28ba8bd13d160cffb494bc"),
-        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "22d9b0c4943fbe317f2104af6f75d1becbb9e8a2"),
-        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "502b874bc4c63c90086199d8c8aa7b56edb42618"),
-        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "f29eff167ed47821c831f3f9f02f481bdf6440e0"),
-        .package(url: "https://github.com/1amageek/LogicDesign.git", revision: "9fbffcb1dfbf37517dfc05aa0f37f53c6a5e7659"),
-        .package(url: "https://github.com/1amageek/PDKKit.git", revision: "d5f5200ae49731889072f3a71f4eee4d81ea0f3f"),
+        .package(url: "https://github.com/1amageek/PhysicalDesignEngine.git", revision: "5d25995972896b2f901d40d59351e715bce26748"),
+        .package(url: "https://github.com/1amageek/LogicDesignDatabaseIntegration.git", revision: "5d4d847d8885c7953997cc93933a0c42886ca78d"),
+        .package(url: "https://github.com/1amageek/PDKDesignDatabaseIntegration.git", revision: "388b136582110ee17a581c1a6fe6a5e048d022e7"),
+        .package(url: "https://github.com/1amageek/StandardCellLibraryDesignDatabaseIntegration.git", revision: "e4377985403478c3b304f019976055ca191c2086"),
+        .package(url: "https://github.com/1amageek/LogicDesign.git", revision: "2fa6809f5ae3228a87013299cc82f0964b440ce0"),
+        .package(url: "https://github.com/1amageek/PDKKit.git", revision: "8879f07079057e24e9e8521ed2c706ccedd877f8"),
         .package(url: "https://github.com/1amageek/database-kit.git", exact: "26.0809.4"),
         .package(url: "https://github.com/1amageek/database-types.git", exact: "26.0730.0"),
         // Resolve the framework namespace API without importing StorageKit.
